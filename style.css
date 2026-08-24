@@ -1,0 +1,2388 @@
+/* ==========================================================================
+   CARDÁPIO ONLINE — DESIGN SYSTEM PREMIUM
+   Restaurante contemporâneo / delivery
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+
+/* ==========================================================================
+   01. DESIGN TOKENS
+   ========================================================================== */
+
+:root {
+    --color-primary: #111111;
+    --color-primary-hover: #242424;
+
+    --color-accent: #c2410c;
+    --color-accent-hover: #a9360a;
+    --color-accent-soft: #fff4ed;
+
+    --color-background: #f6f6f3;
+    --color-surface: #ffffff;
+    --color-surface-subtle: #fafaf8;
+
+    --color-text: #171717;
+    --color-text-secondary: #404040;
+    --color-text-muted: #737373;
+    --color-text-light: #a3a3a3;
+
+    --color-border: #e5e5e2;
+    --color-border-light: #eeeeeb;
+
+    --color-success: #16803c;
+    --color-error: #dc2626;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+
+    --radius-xs: 6px;
+    --radius-sm: 8px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 18px;
+
+    --shadow-xs:
+        0 1px 2px rgba(0, 0, 0, .04);
+
+    --shadow-sm:
+        0 4px 14px rgba(0, 0, 0, .055);
+
+    --shadow-md:
+        0 12px 35px rgba(0, 0, 0, .10);
+
+    --shadow-lg:
+        0 24px 70px rgba(0, 0, 0, .18);
+
+    --transition-fast: 150ms ease;
+    --transition: 180ms ease;
+    --transition-slow: 280ms ease;
+
+    --content-width: 1180px;
+    --content-padding: 24px;
+}
+
+
+/* ==========================================================================
+   02. RESET
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background: var(--color-background);
+}
+
+body {
+    min-height: 100vh;
+
+    font-family:
+        'Manrope',
+        -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        sans-serif;
+
+    background: var(--color-background);
+    color: var(--color-text);
+
+    line-height: 1.5;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    padding-bottom: 105px;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+::selection {
+    background: rgba(194, 65, 12, .15);
+}
+
+
+/* ==========================================================================
+   03. HEADER
+   ========================================================================== */
+
+.header {
+    position: relative;
+
+    min-height: 235px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 48px var(--content-padding);
+
+    background: var(--color-primary);
+
+    color: white;
+
+    overflow: hidden;
+
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.header::after {
+    content: '';
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: var(--color-accent);
+}
+
+.header-content {
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+    max-width: var(--content-width);
+
+    margin: 0 auto;
+}
+
+.header-top {
+    margin-bottom: 20px;
+}
+
+.header-tag {
+    display: inline-flex;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    line-height: 1;
+
+    letter-spacing: .16em;
+    text-transform: uppercase;
+
+    color: rgba(255, 255, 255, .55);
+}
+
+.logo {
+    margin-bottom: 8px;
+
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.05;
+
+    font-weight: 800;
+
+    letter-spacing: -.045em;
+
+    color: white;
+}
+
+.descricao {
+    max-width: 580px;
+
+    margin-bottom: 20px;
+
+    font-size: 14px;
+    line-height: 1.65;
+
+    color: rgba(255, 255, 255, .68);
+}
+
+.header-divider {
+    width: 34px;
+    height: 2px;
+
+    margin-bottom: 15px;
+
+    background: var(--color-accent);
+}
+
+.telefone {
+    font-size: 12px;
+    font-weight: 600;
+
+    color: rgba(255, 255, 255, .56);
+}
+
+
+/* ==========================================================================
+   04. ÁREA DE ENDEREÇO NO HEADER
+   ========================================================================== */
+
+.header-endereco {
+    display: flex;
+    align-items: center;
+
+    margin-top: 18px;
+}
+
+.btn-endereco-header {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: rgba(255, 255, 255, .65);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        color var(--transition),
+        opacity var(--transition);
+}
+
+.btn-endereco-header:hover {
+    color: white;
+}
+
+.btn-endereco-header i {
+    color: var(--color-accent);
+
+    font-size: 14px;
+}
+
+.endereco-resumo {
+    max-width: 260px;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+
+/* ==========================================================================
+   05. NAVEGAÇÃO
+   ========================================================================== */
+
+.categorias-nav {
+    position: sticky;
+
+    top: 0;
+
+    z-index: 50;
+
+    width: 100%;
+
+    background: rgba(255, 255, 255, .97);
+
+    border-bottom: 1px solid var(--color-border);
+
+    box-shadow: var(--shadow-xs);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.categorias-scroll {
+    width: 100%;
+    max-width: var(--content-width);
+
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+
+    overflow-x: auto;
+
+    padding:
+        0
+        var(--content-padding);
+
+    scrollbar-width: none;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+.categorias-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.btn-categoria {
+    position: relative;
+
+    flex: 0 0 auto;
+
+    height: 56px;
+
+    padding: 0 4px;
+
+    margin-right: 28px;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--color-text-muted);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition: color var(--transition);
+}
+
+.btn-categoria::after {
+    content: '';
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 2px;
+
+    background: var(--color-accent);
+
+    transform: scaleX(0);
+
+    transition: transform var(--transition);
+}
+
+.btn-categoria:hover {
+    color: var(--color-text);
+}
+
+.btn-categoria.ativo {
+    color: var(--color-text);
+}
+
+.btn-categoria.ativo::after {
+    transform: scaleX(1);
+}
+
+
+/* ==========================================================================
+   06. CONTEÚDO
+   ========================================================================== */
+
+.container {
+    width: 100%;
+    max-width: var(--content-width);
+
+    margin: 0 auto;
+
+    padding:
+        48px
+        var(--content-padding);
+}
+
+.aviso-vazio {
+    min-height: 300px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--color-text-muted);
+
+    font-size: 14px;
+
+    text-align: center;
+}
+
+
+/* ==========================================================================
+   07. CATEGORIAS
+   ========================================================================== */
+
+.secao-categoria {
+    margin-bottom: 64px;
+
+    scroll-margin-top: 82px;
+}
+
+.categoria-titulo {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+
+    margin-bottom: 24px;
+
+    padding-bottom: 16px;
+
+    border-bottom: 1px solid var(--color-border);
+
+    font-size: 24px;
+    line-height: 1.2;
+
+    font-weight: 800;
+
+    letter-spacing: -.035em;
+}
+
+.categoria-titulo::before {
+    content: '';
+
+    width: 3px;
+    height: 20px;
+
+    margin-right: 11px;
+
+    background: var(--color-accent);
+
+    border-radius: 2px;
+
+    flex-shrink: 0;
+}
+
+.categoria-emoji {
+    display: none;
+}
+
+
+/* ==========================================================================
+   08. GRID
+   ========================================================================== */
+
+.produtos-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            3,
+            minmax(0, 1fr)
+        );
+
+    gap: 16px;
+}
+
+
+/* ==========================================================================
+   09. CARD
+   ========================================================================== */
+
+.produto-card {
+    position: relative;
+
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--color-surface);
+
+    border:
+        1px solid
+        var(--color-border);
+
+    border-radius: var(--radius-md);
+
+    padding: 20px;
+
+    overflow: hidden;
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition),
+        transform var(--transition);
+}
+
+.produto-card:hover {
+    border-color: #d2d2ce;
+
+    box-shadow: var(--shadow-sm);
+
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================================================
+   10. IMAGEM
+   ========================================================================== */
+
+.produto-imagem {
+    width: 100%;
+    height: 190px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 20px;
+
+    overflow: hidden;
+
+    background: var(--color-surface-subtle);
+
+    border:
+        1px solid
+        var(--color-border-light);
+
+    border-radius: var(--radius-sm);
+}
+
+.produto-imagem img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+        transform 400ms
+        cubic-bezier(.2, .7, .2, 1);
+}
+
+.produto-card:hover
+.produto-imagem img {
+    transform: scale(1.025);
+}
+
+.produto-imagem.sem-imagem {
+    height: 105px;
+    min-height: 105px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fafaf8,
+            #f1f1ee
+        );
+
+    color: var(--color-text-light);
+}
+
+.produto-imagem.sem-imagem i {
+    font-size: 30px;
+
+    opacity: .3;
+}
+
+
+/* ==========================================================================
+   11. INFORMAÇÕES
+   ========================================================================== */
+
+.produto-nome {
+    margin-bottom: 8px;
+
+    font-size: 17px;
+    line-height: 1.3;
+
+    font-weight: 800;
+
+    letter-spacing: -.025em;
+}
+
+.produto-descricao {
+    flex: 1;
+
+    margin-bottom: 20px;
+
+    font-size: 13px;
+
+    line-height: 1.65;
+
+    color: var(--color-text-muted);
+}
+
+
+/* ==========================================================================
+   12. FOOTER DO PRODUTO
+   ========================================================================== */
+
+.produto-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    margin-top: auto;
+
+    padding-top: 16px;
+
+    border-top:
+        1px solid
+        var(--color-border-light);
+}
+
+.produto-preco {
+    flex-shrink: 0;
+
+    font-size: 18px;
+    line-height: 1;
+
+    font-weight: 800;
+
+    letter-spacing: -.025em;
+
+    color: var(--color-text);
+}
+
+.produto-acao {
+    min-width: 0;
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================================================================
+   13. BOTÃO ADICIONAR
+   ========================================================================== */
+
+.btn-adicionar {
+    height: 38px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 0 13px;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-sm);
+
+    background: white;
+
+    color: var(--color-text);
+
+    font-size: 12px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        color var(--transition),
+        transform var(--transition);
+}
+
+.btn-adicionar:hover {
+    background: var(--color-primary);
+
+    border-color: var(--color-primary);
+
+    color: white;
+
+    transform: translateY(-1px);
+}
+
+.btn-adicionar:active {
+    transform: scale(.97);
+}
+
+.btn-adicionar-icone {
+    font-size: 17px;
+
+    line-height: 1;
+}
+
+
+/* ==========================================================================
+   14. QUANTIDADE
+   ========================================================================== */
+
+.quantidade-controle {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 2px;
+
+    height: 38px;
+
+    padding: 3px;
+
+    background: var(--color-primary);
+
+    border-radius: var(--radius-sm);
+
+    overflow: hidden;
+}
+
+.quantidade-controle button {
+    width: 31px;
+    height: 31px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border: 0;
+
+    border-radius: 5px;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 17px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.quantidade-controle button:hover {
+    background: rgba(255,255,255,.12);
+}
+
+.quantidade-controle button:active {
+    transform: scale(.88);
+}
+
+.quantidade-controle .qtd-numero {
+    min-width: 24px;
+
+    text-align: center;
+
+    color: white;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+
+/* ==========================================================================
+   15. CARRINHO FLUTUANTE — CORRIGIDO
+   ========================================================================== */
+
+.carrinho-flutuante {
+    position: fixed;
+
+    left: 50%;
+    bottom: 20px;
+
+    z-index: 100;
+
+    width: min(
+        440px,
+        calc(100% - 32px)
+    );
+
+    min-height: 60px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 8px 10px 8px 10px;
+
+    transform: translateX(-50%);
+
+    background: var(--color-primary);
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+
+    border-radius: var(--radius-md);
+
+    color: white;
+
+    box-shadow:
+        0 16px 45px
+        rgba(0,0,0,.22);
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    transition:
+        transform var(--transition),
+        background var(--transition),
+        box-shadow var(--transition);
+}
+
+.carrinho-flutuante:hover {
+    transform:
+        translateX(-50%)
+        translateY(-2px);
+
+    background:
+        var(--color-primary-hover);
+
+    box-shadow:
+        0 20px 52px
+        rgba(0,0,0,.25);
+}
+
+.carrinho-flutuante:active {
+    transform:
+        translateX(-50%)
+        scale(.985);
+}
+
+
+/*
+   IMPORTANTE:
+   Mantemos os filhos dentro do espaço disponível.
+*/
+
+.carrinho-info {
+    min-width: 0;
+
+    flex: 1 1 auto;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    overflow: hidden;
+}
+
+
+/* Ícone do carrinho */
+
+.carrinho-icone,
+.carrinho-emoji {
+    width: 36px;
+    height: 36px;
+
+    min-width: 36px;
+
+    flex: 0 0 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: var(--radius-sm);
+
+    background:
+        rgba(255,255,255,.10);
+
+    color: white;
+
+    font-size: 15px;
+
+    line-height: 1;
+
+    overflow: hidden;
+}
+
+
+/*
+   Evita que emoji antigo do HTML
+   fique maior que o quadrado.
+*/
+
+.carrinho-emoji {
+    font-size: 16px;
+
+    line-height: 1;
+
+    text-align: center;
+}
+
+
+/* Texto */
+
+.carrinho-texto {
+    min-width: 0;
+
+    flex: 1 1 auto;
+
+    overflow: hidden;
+
+    color: white;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
+}
+
+
+/* Total */
+
+.carrinho-total {
+    min-width: 0;
+
+    flex: 0 0 auto;
+
+    max-width: 38%;
+
+    overflow: hidden;
+
+    padding-left: 8px;
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: 800;
+
+    line-height: 1;
+
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
+}
+
+
+/* ==========================================================================
+   16. CARRINHO VAZIO
+   ========================================================================== */
+
+.carrinho-flutuante.carrinho-vazio {
+    opacity: .92;
+}
+
+
+/* ==========================================================================
+   17. ANIMAÇÃO DO CARRINHO
+   ========================================================================== */
+
+@keyframes carrinho-update {
+    0% {
+        transform: translateX(-50%);
+    }
+
+    45% {
+        transform:
+            translateX(-50%)
+            scale(1.025);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.carrinho-flutuante.atualizado {
+    animation:
+        carrinho-update
+        300ms ease;
+}
+
+
+/* ==========================================================================
+   18. MODAIS
+   ========================================================================== */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 200;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+        rgba(0,0,0,.60);
+
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.modal.ativo {
+    display: flex;
+
+    animation:
+        modal-overlay-in
+        180ms ease;
+}
+
+@keyframes modal-overlay-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* ==========================================================================
+   19. PAINEL DO MODAL
+   ========================================================================== */
+
+.modal-content {
+    position: relative;
+
+    width: 100%;
+
+    max-width: 560px;
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 32px;
+
+    background: white;
+
+    border:
+        1px solid
+        rgba(0,0,0,.08);
+
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-lg);
+
+    animation:
+        modal-content-in
+        220ms
+        cubic-bezier(.2,.7,.2,1);
+}
+
+@keyframes modal-content-in {
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(12px)
+            scale(.985);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* ==========================================================================
+   20. FECHAR MODAL
+   ========================================================================== */
+
+.modal-close {
+    position: absolute;
+
+    top: 20px;
+    right: 20px;
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border:
+        1px solid
+        var(--color-border);
+
+    border-radius: var(--radius-sm);
+
+    background: white;
+
+    color: var(--color-text-muted);
+
+    font-size: 19px;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        color var(--transition),
+        border-color var(--transition);
+}
+
+.modal-close:hover {
+    background: var(--color-surface-subtle);
+
+    border-color: #d0d0cc;
+
+    color: var(--color-text);
+}
+
+
+/* ==========================================================================
+   21. TÍTULO MODAL
+   ========================================================================== */
+
+.modal-content h2 {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 24px;
+
+    padding-right: 48px;
+
+    font-size: 24px;
+    line-height: 1.2;
+
+    font-weight: 800;
+
+    letter-spacing: -.035em;
+}
+
+.modal-content h2 i {
+    color: var(--color-accent);
+}
+
+
+/* ==========================================================================
+   22. RESUMO DO PEDIDO
+   ========================================================================== */
+
+.resumo-pedido {
+    margin-bottom: 24px;
+
+    border-bottom:
+        1px solid
+        var(--color-border);
+
+    padding-bottom: 24px;
+}
+
+.resumo-item {
+    min-height: 58px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px 0;
+
+    border-bottom:
+        1px solid
+        var(--color-border-light);
+}
+
+.resumo-item:last-child {
+    border-bottom: 0;
+}
+
+.resumo-item-nome {
+    min-width: 0;
+
+    flex: 1;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: var(--color-text);
+}
+
+.resumo-item-qtd {
+    flex-shrink: 0;
+
+    font-size: 12px;
+
+    color: var(--color-text-muted);
+
+    font-weight: 700;
+}
+
+.resumo-item-valor {
+    min-width: 76px;
+
+    flex-shrink: 0;
+
+    text-align: right;
+
+    font-size: 14px;
+
+    font-weight: 800;
+}
+
+
+/* ==========================================================================
+   23. ENDEREÇO NO CHECKOUT
+   ========================================================================== */
+
+.resumo-endereco-box {
+    margin-bottom: 24px;
+
+    padding: 16px;
+
+    background: var(--color-surface-subtle);
+
+    border:
+        1px solid
+        var(--color-border);
+
+    border-radius: var(--radius-md);
+}
+
+.resumo-endereco-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 10px;
+}
+
+.resumo-endereco-titulo {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: .08em;
+
+    color: var(--color-text-muted);
+}
+
+.resumo-endereco-titulo i {
+    color: var(--color-accent);
+}
+
+.btn-editar-endereco {
+    border: 0;
+
+    background: transparent;
+
+    color: var(--color-accent);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+.btn-editar-endereco:hover {
+    text-decoration: underline;
+}
+
+#resumo-endereco {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    color: var(--color-text);
+}
+
+.endereco-complemento,
+.endereco-cliente {
+    color: var(--color-text-muted);
+
+    font-size: 11px;
+
+    font-weight: 500;
+}
+
+
+/* ==========================================================================
+   24. TOTAL
+   ========================================================================== */
+
+.resumo-total {
+    margin-bottom: 24px;
+
+    padding:
+        18px
+        0;
+
+    border-bottom:
+        1px solid
+        var(--color-border);
+}
+
+.total-linha {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    font-size: 21px;
+
+    font-weight: 800;
+
+    letter-spacing: -.025em;
+}
+
+
+/* ==========================================================================
+   25. AÇÕES
+   ========================================================================== */
+
+.modal-acoes {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 24px;
+}
+
+.btn-primario,
+.btn-secundario {
+    min-height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 0 20px;
+
+    border-radius: var(--radius-sm);
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        border-color var(--transition),
+        color var(--transition),
+        transform var(--transition);
+}
+
+.btn-primario {
+    flex: 1;
+
+    border: 1px solid var(--color-accent);
+
+    background: var(--color-accent);
+
+    color: white;
+}
+
+.btn-primario:hover {
+    background: var(--color-accent-hover);
+
+    border-color: var(--color-accent-hover);
+
+    transform: translateY(-1px);
+}
+
+.btn-primario:active {
+    transform: translateY(0);
+}
+
+.btn-secundario {
+    flex: 0 0 auto;
+
+    border:
+        1px solid
+        var(--color-border);
+
+    background: transparent;
+
+    color: var(--color-text-secondary);
+}
+
+.btn-secundario:hover {
+    background: var(--color-surface-subtle);
+
+    color: var(--color-text);
+}
+
+
+/* ==========================================================================
+   26. MODAL DE ENDEREÇO
+   ========================================================================== */
+
+.modal-endereco-content {
+    max-width: 520px;
+}
+
+.endereco-header {
+    margin-bottom: 28px;
+}
+
+.endereco-kicker {
+    margin-bottom: 7px;
+
+    color: var(--color-accent);
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: .14em;
+}
+
+.endereco-titulo {
+    margin-bottom: 8px;
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    letter-spacing: -.035em;
+}
+
+.endereco-subtitulo {
+    color: var(--color-text-muted);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================================================
+   27. FORMULÁRIO
+   ========================================================================== */
+
+.form-endereco {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+}
+
+.form-grupo {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.form-grupo label {
+    font-size: 12px;
+
+    font-weight: 800;
+
+    color: var(--color-text-secondary);
+}
+
+.form-grupo label span {
+    color: var(--color-text-light);
+
+    font-weight: 500;
+}
+
+.form-grupo input {
+    width: 100%;
+
+    height: 48px;
+
+    padding: 0 14px;
+
+    border:
+        1px solid
+        var(--color-border);
+
+    border-radius: var(--radius-sm);
+
+    outline: none;
+
+    background: white;
+
+    color: var(--color-text);
+
+    font-size: 13px;
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.form-grupo input::placeholder {
+    color: var(--color-text-light);
+}
+
+.form-grupo input:hover {
+    border-color: #ccccca;
+}
+
+.form-grupo input:focus {
+    border-color: var(--color-accent);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(194,65,12,.10);
+}
+
+.form-linha {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        130px;
+
+    gap: 12px;
+}
+
+.endereco-acoes {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+
+    margin-top: 8px;
+}
+
+.btn-salvar-endereco {
+    width: 100%;
+
+    min-height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    border: 0;
+
+    border-radius: var(--radius-sm);
+
+    background: var(--color-primary);
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        transform var(--transition);
+}
+
+.btn-salvar-endereco:hover {
+    background: var(--color-primary-hover);
+
+    transform: translateY(-1px);
+}
+
+.btn-salvar-endereco:active {
+    transform: translateY(0);
+}
+
+.btn-pular-endereco {
+    min-height: 42px;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--color-text-muted);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.btn-pular-endereco:hover {
+    color: var(--color-text);
+}
+
+
+/* ==========================================================================
+   28. TOAST
+   ========================================================================== */
+
+.toast {
+    position: fixed;
+
+    top: 24px;
+    left: 50%;
+
+    z-index: 300;
+
+    max-width:
+        calc(100% - 32px);
+
+    padding:
+        11px 16px;
+
+    transform:
+        translateX(-50%)
+        translateY(-8px);
+
+    background: var(--color-primary);
+
+    border:
+        1px solid
+        rgba(255,255,255,.08);
+
+    border-radius: var(--radius-sm);
+
+    color: white;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    box-shadow: var(--shadow-md);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition:
+        opacity var(--transition),
+        transform var(--transition),
+        visibility var(--transition);
+}
+
+.toast.visivel {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+}
+
+
+/* ==========================================================================
+   29. FOCUS
+   ========================================================================== */
+
+button:focus-visible,
+input:focus-visible {
+    outline:
+        2px solid
+        var(--color-accent);
+
+    outline-offset: 3px;
+}
+
+
+/* ==========================================================================
+   30. SCROLLBAR
+   ========================================================================== */
+
+.modal-content {
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        #d4d4d0
+        transparent;
+}
+
+.modal-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+    background: #d4d4d0;
+
+    border-radius: 10px;
+}
+
+
+/* ==========================================================================
+   31. TABLET
+   ========================================================================== */
+
+@media (max-width: 900px) {
+
+    :root {
+        --content-padding: 20px;
+    }
+
+    .produtos-grid {
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
+    }
+
+    .produto-imagem {
+        height: 180px;
+    }
+}
+
+
+/* ==========================================================================
+   32. MOBILE
+   ========================================================================== */
+
+@media (max-width: 640px) {
+
+    :root {
+        --content-padding: 16px;
+    }
+
+    body {
+        padding-bottom: 90px;
+    }
+
+
+    /* HEADER */
+
+    .header {
+        min-height: 205px;
+
+        align-items: flex-end;
+
+        padding:
+            30px
+            var(--content-padding)
+            27px;
+    }
+
+    .header-top {
+        margin-bottom: 12px;
+    }
+
+    .logo {
+        font-size: 29px;
+    }
+
+    .descricao {
+        max-width: 330px;
+
+        margin-bottom: 14px;
+
+        font-size: 12px;
+    }
+
+    .telefone {
+        font-size: 11px;
+    }
+
+    .header-endereco {
+        margin-top: 13px;
+    }
+
+    .btn-endereco-header {
+        max-width: 100%;
+
+        font-size: 11px;
+    }
+
+    .endereco-resumo {
+        max-width: 220px;
+    }
+
+
+    /* CATEGORIAS */
+
+    .categorias-scroll {
+        padding:
+            0
+            var(--content-padding);
+    }
+
+    .btn-categoria {
+        height: 50px;
+
+        margin-right: 22px;
+
+        font-size: 12px;
+    }
+
+
+    /* CONTEÚDO */
+
+    .container {
+        padding:
+            34px
+            var(--content-padding);
+    }
+
+    .secao-categoria {
+        margin-bottom: 48px;
+
+        scroll-margin-top: 65px;
+    }
+
+    .categoria-titulo {
+        margin-bottom: 18px;
+
+        padding-bottom: 12px;
+
+        font-size: 21px;
+    }
+
+    .categoria-titulo::before {
+        width: 3px;
+        height: 17px;
+
+        margin-right: 8px;
+    }
+
+
+    /* GRID */
+
+    .produtos-grid {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+    }
+
+
+    /* CARD */
+
+    .produto-card {
+        padding: 17px;
+
+        border-radius: var(--radius-md);
+    }
+
+    .produto-card:hover {
+        transform: none;
+
+        box-shadow: none;
+    }
+
+    .produto-imagem {
+        height: 190px;
+
+        margin-bottom: 17px;
+    }
+
+    .produto-imagem.sem-imagem {
+        height: 92px;
+
+        min-height: 92px;
+    }
+
+    .produto-nome {
+        font-size: 16px;
+    }
+
+    .produto-descricao {
+        margin-bottom: 17px;
+
+        font-size: 12px;
+    }
+
+    .produto-footer {
+        padding-top: 14px;
+    }
+
+    .produto-preco {
+        font-size: 17px;
+    }
+
+
+    /* BOTÃO ADICIONAR */
+
+    .btn-adicionar {
+        height: 36px;
+
+        padding: 0 11px;
+
+        font-size: 11px;
+    }
+
+
+    /* QUANTIDADE */
+
+    .quantidade-controle {
+        height: 36px;
+    }
+
+    .quantidade-controle button {
+        width: 29px;
+        height: 29px;
+    }
+
+
+    /* CARRINHO */
+
+    .carrinho-flutuante {
+        left: 12px;
+        right: 12px;
+
+        bottom:
+            calc(
+                12px +
+                env(safe-area-inset-bottom)
+            );
+
+        width: auto;
+
+        min-height: 56px;
+
+        transform: none;
+
+        padding:
+            8px
+            10px
+            8px
+            10px;
+
+        border-radius: var(--radius-md);
+    }
+
+    .carrinho-flutuante:hover {
+        transform:
+            translateY(-2px);
+    }
+
+    .carrinho-flutuante:active {
+        transform: scale(.985);
+    }
+
+    .carrinho-info {
+        gap: 8px;
+    }
+
+    .carrinho-icone,
+    .carrinho-emoji {
+        width: 32px;
+        height: 32px;
+
+        min-width: 32px;
+
+        flex-basis: 32px;
+
+        font-size: 14px;
+    }
+
+    .carrinho-texto {
+        font-size: 12px;
+    }
+
+    .carrinho-total {
+        max-width: 42%;
+
+        padding-left: 5px;
+
+        font-size: 14px;
+    }
+
+
+    /* ANIMAÇÃO MOBILE */
+
+    @keyframes carrinho-update {
+        0% {
+            transform: none;
+        }
+
+        45% {
+            transform: scale(1.025);
+        }
+
+        100% {
+            transform: none;
+        }
+    }
+
+
+    /* MODAL */
+
+    .modal {
+        align-items: flex-end;
+
+        padding: 0;
+    }
+
+    .modal-content {
+        width: 100%;
+
+        max-width: none;
+
+        max-height: 92vh;
+
+        padding:
+            26px
+            var(--content-padding)
+            calc(
+                var(--content-padding) +
+                env(safe-area-inset-bottom)
+            );
+
+        border-radius:
+            var(--radius-lg)
+            var(--radius-lg)
+            0
+            0;
+
+        animation:
+            modal-mobile-in
+            220ms
+            cubic-bezier(.2,.7,.2,1);
+    }
+
+    @keyframes modal-mobile-in {
+        from {
+            opacity: 0;
+
+            transform:
+                translateY(24px);
+        }
+
+        to {
+            opacity: 1;
+
+            transform:
+                translateY(0);
+        }
+    }
+
+    .modal-close {
+        top: 18px;
+
+        right: var(--content-padding);
+
+        width: 32px;
+        height: 32px;
+    }
+
+    .modal-content h2 {
+        margin-bottom: 20px;
+
+        font-size: 21px;
+    }
+
+
+    /* ENDEREÇO */
+
+    .modal-endereco-content {
+        padding-top: 28px;
+    }
+
+    .endereco-titulo {
+        font-size: 22px;
+    }
+
+    .endereco-subtitulo {
+        font-size: 12px;
+    }
+
+    .form-linha {
+        grid-template-columns:
+            minmax(0, 1fr)
+            105px;
+    }
+
+    .form-grupo input {
+        height: 46px;
+
+        font-size: 13px;
+    }
+
+
+    /* RESUMO */
+
+    .resumo-item {
+        min-height: 54px;
+
+        gap: 8px;
+    }
+
+    .resumo-item-nome {
+        font-size: 13px;
+    }
+
+    .resumo-item-valor {
+        min-width: 62px;
+
+        font-size: 13px;
+    }
+
+    .resumo-endereco-box {
+        padding: 14px;
+    }
+
+    .total-linha {
+        font-size: 19px;
+    }
+
+    .modal-acoes {
+        gap: 8px;
+
+        margin-top: 20px;
+    }
+
+    .btn-primario,
+    .btn-secundario {
+        min-height: 48px;
+
+        padding: 0 16px;
+
+        font-size: 12px;
+    }
+
+
+    /* TOAST */
+
+    .toast {
+        top: 16px;
+
+        font-size: 11px;
+
+        white-space: normal;
+
+        text-align: center;
+    }
+}
+
+
+/* ==========================================================================
+   33. 360–375PX
+   ========================================================================== */
+
+@media (max-width: 375px) {
+
+    .header {
+        min-height: 195px;
+
+        padding-top: 25px;
+        padding-bottom: 23px;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    .descricao {
+        font-size: 11px;
+    }
+
+    .container {
+        padding-top: 28px;
+    }
+
+    .categoria-titulo {
+        font-size: 20px;
+    }
+
+    .produto-card {
+        padding: 15px;
+    }
+
+    .produto-imagem {
+        height: 170px;
+    }
+
+    .produto-nome {
+        font-size: 15px;
+    }
+
+    .produto-descricao {
+        font-size: 11.5px;
+    }
+
+    .carrinho-flutuante {
+        left: 10px;
+        right: 10px;
+
+        width: auto;
+    }
+
+    .carrinho-texto {
+        font-size: 11px;
+    }
+
+    .carrinho-total {
+        font-size: 13px;
+
+        max-width: 40%;
+    }
+
+    .form-linha {
+        grid-template-columns:
+            minmax(0, 1fr)
+            92px;
+    }
+}
+
+
+/* ==========================================================================
+   34. SAFE AREA — IPHONE
+   ========================================================================== */
+
+@supports (padding: env(safe-area-inset-bottom)) {
+
+    .carrinho-flutuante {
+        margin-bottom:
+            env(safe-area-inset-bottom);
+    }
+}
+
+
+/* ==========================================================================
+   35. REDUÇÃO DE MOVIMENTO
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration:
+            .01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            .01ms !important;
+    }
+}/* ==========================================================================
+   ENDEREÇO SALVO — VISUAL PREMIUM
+   ========================================================================== */
+
+.endereco-salvo {
+    margin-bottom: 24px;
+    padding: 16px;
+
+    background: #fafaf8;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.endereco-salvo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 10px;
+}
+
+.endereco-salvo-header > span {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    color: var(--color-text);
+}
+
+.endereco-salvo-header > span i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+
+    background: var(--color-accent-soft);
+
+    border-radius: 50%;
+
+    color: var(--color-accent);
+
+    font-size: 12px;
+}
+
+.btn-editar-endereco {
+    padding: 6px 10px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+
+    background: var(--color-surface);
+
+    color: var(--color-text-secondary);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.btn-editar-endereco:hover {
+    background: var(--color-surface-subtle);
+
+    border-color: #d0d0cc;
+
+    color: var(--color-text);
+}
+
+.endereco-salvo-texto {
+    padding-left: 36px;
+
+    font-size: 13px;
+    line-height: 1.55;
+
+    color: var(--color-text-secondary);
+}

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta
+        name="description"
+        content="Cardápio online"
+    >
+
+    <meta
+        name="theme-color"
+        content="#111111"
+    >
+
+    <title>Cardápio Online</title>
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================================================================
+         HEADER
+         ================================================================ -->
+
+    <header class="header">
+
+        <div class="header-content">
+
+            <div class="header-top">
+                <span class="header-tag">
+                    CARDÁPIO ONLINE
+                </span>
+            </div>
+
+            <h1 class="logo">
+                Seu Restaurante
+            </h1>
+
+            <p class="descricao">
+                Sabor, qualidade e praticidade para você.
+            </p>
+
+            <div class="header-divider"></div>
+
+            <div class="telefone">
+                <i class="fa-solid fa-phone"></i>
+
+                <span>
+                    &nbsp; Faça seu pedido pelo WhatsApp
+                </span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================================================================
+         NAVEGAÇÃO
+         ================================================================ -->
+
+    <nav
+        class="categorias-nav"
+        aria-label="Categorias do cardápio"
+    >
+
+        <div
+            class="categorias-scroll"
+            id="categorias"
+        >
+        </div>
+
+    </nav>
+
+
+    <!-- ================================================================
+         ACESSO AO ENDEREÇO
+         ================================================================ -->
+
+    <div class="endereco-acesso">
+
+        <button
+            type="button"
+            id="abrirEndereco"
+            class="botao-endereco"
+            aria-label="Alterar endereço de entrega"
+            hidden
+        >
+
+            <i class="fa-solid fa-location-dot"></i>
+
+            <span>
+                Endereço
+            </span>
+
+            <i class="fa-solid fa-chevron-right endereco-seta"></i>
+
+        </button>
+
+    </div>
+
+
+    <!-- ================================================================
+         CONTEÚDO
+         ================================================================ -->
+
+    <main class="container">
+
+        <div
+            id="cardapio"
+            class="cardapio"
+        >
+
+            <div class="aviso-vazio">
+                Carregando cardápio...
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================================================================
+         CARRINHO FLUTUANTE
+         ================================================================ -->
+
+    <button
+        type="button"
+        id="carrinhoFlutuante"
+        class="carrinho-flutuante"
+        aria-label="Abrir carrinho"
+    >
+
+        <div class="carrinho-info">
+
+            <span
+                class="carrinho-icone"
+                aria-hidden="true"
+            >
+                <i class="fa-solid fa-bag-shopping"></i>
+            </span>
+
+            <span class="carrinho-texto">
+
+                <span id="carrinhoQuantidade">
+                    0 itens
+                </span>
+
+            </span>
+
+        </div>
+
+        <span
+            class="carrinho-total"
+            id="carrinhoTotal"
+        >
+            R$ 0,00
+        </span>
+
+    </button>
+
+
+    <!-- ================================================================
+         MODAL DO CARRINHO
+         ================================================================ -->
+
+    <div
+        id="modalCarrinho"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloCarrinho"
+    >
+
+        <div class="modal-content">
+
+            <button
+                type="button"
+                class="modal-close"
+                id="fecharCarrinho"
+                aria-label="Fechar carrinho"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+
+            <h2 id="tituloCarrinho">
+
+                <i class="fa-solid fa-bag-shopping"></i>
+
+                <span>
+                    Seu pedido
+                </span>
+
+            </h2>
+
+
+            <div
+                id="resumoPedido"
+                class="resumo-pedido"
+            >
+
+                <div class="aviso-vazio">
+                    Seu carrinho está vazio.
+                </div>
+
+            </div>
+
+
+            <div class="resumo-total">
+
+                <div class="total-linha">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong id="resumoTotal">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-acoes">
+
+                <button
+                    type="button"
+                    id="continuarComprando"
+                    class="btn-secundario"
+                >
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Continuar
+
+                </button>
+
+
+                <button
+                    type="button"
+                    id="finalizarPedido"
+                    class="btn-primario"
+                >
+
+                    <i class="fa-brands fa-whatsapp"></i>
+
+                    Pedir pelo WhatsApp
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================================================
+         MODAL DE ENDEREÇO
+         ================================================================ -->
+
+    <div
+        id="modalEndereco"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloEndereco"
+    >
+
+        <div class="modal-content modal-endereco">
+
+            <button
+                type="button"
+                class="modal-close"
+                id="fecharEndereco"
+                aria-label="Fechar endereço"
+            >
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+
+            <div class="endereco-header">
+
+                <div class="endereco-icone">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                </div>
+
+                <div>
+
+                    <h2 id="tituloEndereco">
+                        Onde devemos entregar?
+                    </h2>
+
+                    <p>
+                        Informe seus dados para agilizar o pedido.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================================
+                 ENDEREÇO JÁ SALVO
+                 ======================================================== -->
+
+            <div
+                id="enderecoSalvo"
+                class="endereco-salvo"
+                hidden
+            >
+
+                <div class="endereco-salvo-header">
+
+                    <span>
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        Endereço salvo
+
+                    </span>
+
+                    <button
+                        type="button"
+                        id="editarEndereco"
+                        class="btn-editar-endereco"
+                    >
+                        Editar
+                    </button>
+
+                </div>
+
+                <div
+                    id="enderecoSalvoTexto"
+                    class="endereco-salvo-texto"
+                >
+                    --
+                </div>
+
+            </div>
+
+
+            <!-- ========================================================
+                 FORMULÁRIO
+                 ======================================================== -->
+
+            <form
+                id="formEndereco"
+                class="form-endereco"
+            >
+
+                <div class="campo">
+
+                    <label for="nomeCliente">
+                        Seu nome
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nomeCliente"
+                        name="nomeCliente"
+                        placeholder="Ex.: João Silva"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="enderecoRua">
+                        Rua
+                    </label>
+
+                    <input
+                        type="text"
+                        id="enderecoRua"
+                        name="enderecoRua"
+                        placeholder="Ex.: Rua das Flores"
+                        autocomplete="street-address"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="enderecoNumero">
+                        Número
+                    </label>
+
+                    <input
+                        type="text"
+                        id="enderecoNumero"
+                        name="enderecoNumero"
+                        placeholder="Ex.: 123"
+                        inputmode="numeric"
+                        autocomplete="address-line2"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="enderecoComplemento">
+
+                        Complemento
+
+                        <span class="campo-opcional">
+                            opcional
+                        </span>
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="enderecoComplemento"
+                        name="enderecoComplemento"
+                        placeholder="Ex.: Casa, apartamento, fundos..."
+                    >
+
+                </div>
+
+
+                <div class="endereco-acoes">
+
+                    <button
+                        type="button"
+                        id="cancelarEndereco"
+                        class="btn-secundario"
+                    >
+                        Cancelar
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="btn-primario"
+                    >
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Salvar endereço
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================================================
+         MODAL — ENDEREÇO OBRIGATÓRIO
+         ================================================================ -->
+
+    <div
+        id="modalEnderecoObrigatorio"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloEnderecoObrigatorio"
+    >
+
+        <div class="modal-content modal-endereco-aviso">
+
+            <div class="aviso-endereco-icone">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+            </div>
+
+
+            <h2 id="tituloEnderecoObrigatorio">
+                Antes de finalizar
+            </h2>
+
+
+            <p>
+                Precisamos do seu endereço para enviar o pedido corretamente.
+            </p>
+
+
+            <div class="modal-acoes">
+
+                <button
+                    type="button"
+                    id="voltarCarrinhoEndereco"
+                    class="btn-secundario"
+                >
+                    Voltar
+                </button>
+
+
+                <button
+                    type="button"
+                    id="informarEndereco"
+                    class="btn-primario"
+                >
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    Informar endereço
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================================================
+         TOAST
+         ================================================================ -->
+
+    <div
+        id="toast"
+        class="toast"
+        role="status"
+        aria-live="polite"
+    >
+        Item adicionado ao carrinho.
+    </div>
+
+
+    <!-- ================================================================
+         SCRIPTS
+         
+         IMPORTANTE:
+         produto.js vem PRIMEIRO.
+         script.js vem DEPOIS.
+         
+         NÃO existe cardapio.json.
+         ================================================================ -->
+
+    <script src="produtos.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
